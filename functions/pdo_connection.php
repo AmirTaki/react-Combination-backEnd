@@ -36,7 +36,6 @@ function connectDataBase ($dbName) {
 function createdUserTable($dbName) {
     try{
         $connection = connectDataBase($dbName);
-        print_r('ok');
         $sql = "CREATE TABLE `users` (
             `id` int(3) NOT NULL AUTO_INCREMENT PRIMARY KEY,  
             `name` varchar(130) ,
@@ -46,6 +45,19 @@ function createdUserTable($dbName) {
             `created_at` DATETIME
         )";
         $connection->exec($sql);
+    }
+    catch(PDOException $error){
+        return "warning : " . $error->getMessage();
+    }
+}
+
+// register To User Table
+function Register ($name, $email, $password, $dbNme, $table) {
+    try{
+        $connection = connectDataBase($dbName);
+        $sql = "INSERT INTO $table SET name = ?, email = ? , password = ?, created_at = NOW();";
+        $connection = $connection->prepare($sql);
+        $statement->execute([$name, $email, $password]);
     }
     catch(PDOException $error){
         return "warning : " . $error->getMessage();
