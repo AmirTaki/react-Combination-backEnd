@@ -21,6 +21,7 @@ function connectDataBase ($dbName) {
     $serverName = "localhost";
     $userName = 'root';
     $password = '';
+    global $connection;
     try{
         $options = array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ);
         $connection = new PDO("mysql:host=$serverName;dbname=$dbName", $userName, $password, $options);
@@ -31,10 +32,11 @@ function connectDataBase ($dbName) {
     }
 }
 
-// register usre
-function registerAccount($dbName) {
+//  Creating the users table
+function createdUserTable($dbName) {
     try{
         $connection = connectDataBase($dbName);
+        print_r('ok');
         $sql = "CREATE TABLE `users` (
             `id` int(3) NOT NULL AUTO_INCREMENT PRIMARY KEY,  
             `name` varchar(130) ,
