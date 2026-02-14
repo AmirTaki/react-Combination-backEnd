@@ -52,16 +52,17 @@ function createdUserTable($dbName) {
 }
 
 // register To User Table
-function Register ($name, $email, $password, $dbNme, $table) {
+function RegisterUser ($name, $email, $password, $dbName, $table) {
     try{
         $connection = connectDataBase($dbName);
-        $sql = "INSERT INTO $table SET name = ?, email = ? , password = ?, created_at = NOW();";
-        $connection = $connection->prepare($sql);
-        $statement->execute([$name, $email, $password]);
+        $sql = "INSERT INTO $table SET name = ?, email = ?, password = ?, created_at = NOW();";
+        $statment = $connection->prepare($sql);
+        $statment->execute([$name, $email, $password]);
     }
     catch(PDOException $error){
         return "warning : " . $error->getMessage();
     }
 }
+
 
 ?>

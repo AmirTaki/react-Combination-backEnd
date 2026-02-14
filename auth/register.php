@@ -10,13 +10,13 @@
     header('Content-Type: application/json');
   
     $method = $_SERVER['REQUEST_METHOD'];
-
+    var_dump('ok');
     switch($method){
         case "POST":
             createdUserTable('reactCombination');
             $user = json_decode(file_get_contents("php://input"));
-            print_r($user);
-
+            $respose =  RegisterUser($user->username, $user->email, $user->password, "reactcombination", "users");
+            echo json_encode($respose);
             break;
         }
 ?>
