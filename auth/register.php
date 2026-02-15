@@ -15,8 +15,22 @@
         case "POST":
             createdUserTable('reactCombination');
             $user = json_decode(file_get_contents("php://input"));
-            $respose =  RegisterUser($user->username, $user->email, $user->password, "reactcombination", "users");
-            echo json_encode($respose);
-            break;
+            if(
+                isset($user->username) and preg_match("/^[A-Za-z]*\s{1}[A-Za-z]*$/", $user->username) and 
+                isset($user->email) and preg_match("/^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/", $user->email) and
+                isset($user->password) and preg_match("/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/", $user->password)
+            )
+                {
+
+                    $respose =  RegisterUser($user->username, $user->email, $user->password, "reactcombination", "users");
+                    echo json_encode($respose);
+                    break;
+                }
+            else {
+                print_r('not ok');
+                break;
+            }
+                
+                
         }
 ?>
