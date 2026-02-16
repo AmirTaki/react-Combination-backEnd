@@ -1,44 +1,31 @@
 <?php 
-
-$address = "http://localhost/project-react-Combination/"
+// address localhost
+$address = "http://localhost/project-react-Combination/";
 define("BASE_URL", $address);
 
-// --------------------------------------------------------------------------------------------------------------
-
-// function redirect
-
-
+// redirect
 function redirect($url){
     header('Location:'. trim(BASE_URL,'/ '). '/' . trim($url, '/ '));
     exit;
-
 }
 
-// --------------------------------------------------------------------------------------------------------------
-
-// function asset
-
+// asset
 function asset($file){
-    return trim (BASE_URL, '/ ') . '/' . trim($file, '/ ');
+    return trim(BASE_URL, '/ '). '/' .trim($file, '/ ');
 }
 
-// --------------------------------------------------------------------------------------------------------------
-
-// function url
-
+// url 
 function url($url){
-    return trim (BASE_URL, '/ ') . '/' . trim($url, '/ ');
+    return trim(BASE_URL, '/ '). '/' .trim($url, '/ ');
 }
 
-// --------------------------------------------------------------------------------------------------------------
-
-// function view
-
+// veiw 
 function dd($var){
-
     echo '<pre>';
-    
-    var_dump ($var);
-    
+    var_dump($var);
     exit;
 }
+
+
+
+?>
