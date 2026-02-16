@@ -9,14 +9,15 @@
     header("Access-Control-Allow-Methods: *");
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Type: application/json');
-    header("Access-Control-Allow-Origin: http://localhost:5173"); // آدرس دقیق ری‌اکت
+    header("Access-Control-Allow-Origin: *"); // آدرس دقیق ری‌اکت
     header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
     header("Access-Control-Allow-Headers: Content-Type, Authorization");
   
     $method = $_SERVER['REQUEST_METHOD'];
-    var_dump('ok');
+
     switch($method){
         case "POST":
+            // create table users in database
             createdUserTable('reactCombination');
             $user = json_decode(file_get_contents("php://input"));
             if(
@@ -25,6 +26,9 @@
                 isset($user->password) and preg_match("/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/", $user->password)
             )
                 {
+                    $readAccount =        
+
+
                     $respose =  RegisterUser($user->username, $user->email, $user->password, "reactcombination", "users");
                     echo json_encode($respose);
                     break;
