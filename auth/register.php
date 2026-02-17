@@ -37,7 +37,7 @@
                  
                     else {
                         http_response_code(500); // email repeat
-                        echo json_encode(["message" => "email warning"]);
+                       echo json_encode(["message" => "Invalid data"]);
                         exit();
                     }
 

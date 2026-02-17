@@ -22,7 +22,22 @@
                 isset($user->emailLogin) and $user->emailLogin !== "" and 
                 isset($user->passwordLogin) and $user->passwordLogin !== "" 
             ){
-                print_r('ok');
+                $checkUser =  readTable ("reactCombination", "SELECT * FROM users WHERE email = ?", $single = true, $execute = [$user->emailLogin]);
+                if($checkUser){
+                    if(password_verify($user->passwordLogin, $checkUser->password)){
+                        
+                    }
+                    else {
+                        http_response_code(500); // Unprocessable Entity
+                        echo json_encode(["message" => "email not password"]);
+                        exit();
+                    }
+                }
+                else {
+                    http_response_code(500); // Unprocessable Entity
+                    echo json_encode(["message" => "email not password"]);
+                    exit();
+                }
             }
 
             else {
