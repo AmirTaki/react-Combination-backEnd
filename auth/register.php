@@ -19,7 +19,6 @@
         case "POST":
             // create table users in database
             createdUserTable('reactCombination');
-            print_r('ok');
             $user = json_decode(file_get_contents("php://input"));
             if(
                 isset($user->username) and preg_match("/^[A-Za-z]*\s{1}[A-Za-z]*$/", $user->username) and 
