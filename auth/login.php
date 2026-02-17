@@ -17,7 +17,19 @@
 
     switch($method){
         case "POST": 
-            print_r('ok');
+            $user = json_decode(file_get_contents("php://input"));
+            if(
+                isset($user->emailLogin) and $user->emailLogin !== "" and 
+                isset($user->passwordLogin) and $user->passwordLogin !== "" 
+            ){
+                print_r('ok');
+            }
+
+            else {
+                http_response_code(422); // Unprocessable Entity
+                echo json_encode(["message" => "Invalid data"]);
+                exit();
+            }
 
             break;
     }
