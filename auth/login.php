@@ -25,7 +25,14 @@
                 $checkUser =  readTable ("reactCombination", "SELECT * FROM users WHERE email = ?", $single = true, $execute = [$user->emailLogin]);
                 if($checkUser){
                     if(password_verify($user->passwordLogin, $checkUser->password)){
-                        
+                        if($checkUser->status == 10){
+                            print_r('ok');
+                        }
+                        else {
+                           http_response_code(300); // Unprocessable Entity
+                            echo json_encode(["message" => "Your account is blocked."]);
+                            exit();   
+                        }
                     }
                     else {
                         http_response_code(500); // Unprocessable Entity
