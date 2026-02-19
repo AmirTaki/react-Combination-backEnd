@@ -31,7 +31,7 @@
                        
                         if($checkUser->status == 10){
                             $_SESSION['user'] = $checkUser->email;
-                            echo json_encode(["message" => "Login successful", "user" => $_SESSION['user']]);
+                            echo json_encode(["status" => "success", "message" => "Login successful"]);
                             break;
                         }
 

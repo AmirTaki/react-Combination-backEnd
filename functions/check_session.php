@@ -6,13 +6,16 @@
 
     // print_r($_SESSION['user']);
     session_start(); // حتماً در اولین خط باشد
+   
     if(isset($_SESSION['user'])){
-        print_r($_SESSION['user']);
-        echo json_encode(["status" => "logged_in", "user" => $_SESSION['user']]);
-    }
-    else {
-        http_response_code(401);
-        echo json_encode(["message" => "عدم دسترسی"]);
+        echo json_encode([
+            "loggedIn" => true,
+            "user" => $_SESSION['user']
+        ]);
+    } else {
+        echo json_encode([
+            "loggedIn" => false
+        ]);
     }
 
     // $method = $_SERVER['REQUEST_METHOD'];
