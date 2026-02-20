@@ -4,7 +4,6 @@
 
 
 
-    // print_r($_SESSION['user']);
     session_start(); // حتماً در اولین خط باشد
    
     if(isset($_SESSION['user'])){
