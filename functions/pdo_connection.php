@@ -80,6 +80,5 @@ function operationsDatabase($dbName, $query, $execute = null){
     $statment = $pdo->prepare($query);
     $statment = $execute == null ? $statment->execute() : $statment->execute($execute);
     return $statment;
-
 }
 ?>
