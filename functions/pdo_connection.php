@@ -74,4 +74,12 @@ function readTable ($dbName, $query, $single = true, $execute = null){
     return $reading;
 }
 
+// OPERATIONS IN DATE BASE
+function operationsDatabase($dbName, $query, $execute = null){
+    $pdo = Connect_DataBase($dbName);
+    $statment = $pdo->prepare($query);
+    $statment = $execute == null ? $statment->execute() : $statment->execute($execute);
+    return $statment;
+
+}
 ?>
