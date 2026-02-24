@@ -4,8 +4,6 @@
 
     session_start(); // حتماً در اولین خط باشد
    
-
-
     $method = $_SERVER['REQUEST_METHOD'];
     switch($method){
         case "GET":

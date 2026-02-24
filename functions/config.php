@@ -8,7 +8,7 @@
     header("Access-Control-Allow-Methods: *");
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Type: application/json');
-    
+
     // header("Access-Control-Allow-Origin: http://localhost:5173"); // آدرس دقیق ری‌اکت
  
     if (isset($_SERVER['HTTP_ORIGIN'])) {
