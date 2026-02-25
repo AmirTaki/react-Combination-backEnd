@@ -1,15 +1,9 @@
 <?php 
     
-    include "config.php";
-    include "helpers.php";
-
-    session_start(); // حتماً در اولین خط باشد
-   
+    require_once "config.php";
+    require_once "helpers.php";
+    
     $method = $_SERVER['REQUEST_METHOD'];
-
-
-
-
     switch($method){
         case "GET":
             if(isset($_SESSION['user'])){
@@ -24,6 +18,7 @@
                 echo json_encode([
                     "loggedIn" => false
                 ]);
+                redirect('/');
                 exit();
             }
             break;

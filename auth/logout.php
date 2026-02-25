@@ -1,7 +1,8 @@
 <?php 
-    include "..//functions/config.php";
+    require_once "..//functions/config.php";
+    require_once "..//functions/middleware.php";
 
-    session_start();
+    checkAuthentication();
 
     if (session_status() === PHP_SESSION_ACTIVE) {
         $_SESSION = [];
