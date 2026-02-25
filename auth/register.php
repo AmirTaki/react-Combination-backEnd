@@ -4,7 +4,7 @@
     require_once "../functions//config.php";
 
     $method = $_SERVER['REQUEST_METHOD'];
-    var_dump('register.php');
+  
     switch($method){
         case "POST":
             // create table users in database

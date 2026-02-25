@@ -7,7 +7,6 @@
     ini_set('session.cookie_secure', '0'); // اگر https نداری
     
     session_start();
-    var_dump('login');
     require_once "..//functions//pdo_connection.php";
     require_once "..//functions//helpers.php";
     require_once "..//functions//config.php";
