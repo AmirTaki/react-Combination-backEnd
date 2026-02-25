@@ -6,13 +6,6 @@
  
     require_once "../../functions/middleware.php";
     checkAuthentication();
-
-    
-   
-    if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-        http_response_code(200);
-        exit();
-    }
         
 
     $method = $_SERVER['REQUEST_METHOD'];
