@@ -1,5 +1,5 @@
 <?php 
-    require_once "..//functions/config.php";
+    include "..//functions/config.php";
 
     session_start();
 
@@ -11,5 +11,4 @@
     echo json_encode([
         "status" => "logged out"
     ]);
-
 ?>
