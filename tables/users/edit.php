@@ -23,12 +23,15 @@
                         ){
                             
                             if($user->emailOld === $user->email){
-                                operationsDatabase($dbName, $query, $execute = null)
+                                $response = operationsDatabase("reactCombination", "UPDATE users SET name = ?, email = ? WHERE email = ?", $execute = [$user->username, $user->email, $user->emailOld]);
+                                echo json_encode($response);
+                                break;
                             }   
                             else {
                                 $readAccount = readTable("reactCombination", 'SELECT * FROM users WHERE email = ?', true, [$user->email]);  
                                 if(!$readAccount){
-    
+                                    $response = operationsDatabase("reactCombination", "UPDATE users SET name = ?, email = ? WHERE email = ?", $execute = [$user->username, $user->email, $user->emailOld]);
+                                    echo json_encode($response);
                                     break;
                                 }
                                 else {
