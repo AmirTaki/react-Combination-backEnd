@@ -12,8 +12,14 @@
         switch($method){
             case "GET": 
                 $path = explode("/", $_SERVER['REQUEST_URI']);
-
-
-                print_r($_path);
+               
+                if(isset($path[6])  && is_numeric($path[6])){ 
+                
+                }
+                else {
+                    http_response_code(150); // Unprocessable Entity
+                    echo json_encode(["message" => "not found user account"]);
+                    exit();
+                }
         }
 ?>
