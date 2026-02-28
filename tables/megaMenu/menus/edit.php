@@ -12,6 +12,17 @@
                 $user = json_decode(file_get_contents("php://input"));
    
                 if(isset($user->title) && strlen($user->title) > 0 ){
+
+                    if($user->title !== $user->titleOld){
+                
+                        $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->titleOld]);
+                 
+                        if($item){
+                            http_response_code(409);
+                            echo json_encode(['message' => "repeat title change ????"]);
+                            break;
+                        }
+                    }
                     break;
                 }
                 else {
