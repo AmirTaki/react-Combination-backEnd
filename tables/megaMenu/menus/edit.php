@@ -4,7 +4,7 @@
     require_once "../../../functions/check_session.php";
 
 
-     $method = $_SERVER['REQUEST_METHOD'];
+    $method = $_SERVER['REQUEST_METHOD'];
 
         switch($method){
           
@@ -12,18 +12,28 @@
                 $user = json_decode(file_get_contents("php://input"));
    
                 if(isset($user->title) && strlen($user->title) > 0 ){
+                  
+                    if($user->title === $user->titleOld){
+                        $response =  operationsDatabase('asus', "UPDATE asus.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
+                        echo json_encode($response);
+                        break;
+                      
+                    }
+                    
 
-                    if($user->title !== $user->titleOld){
-                
-                        $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->titleOld]);
-                 
+                    else {
+                     $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->titleOld]);
+                  
+                        break;
+        
                         if($item){
                             http_response_code(409);
                             echo json_encode(['message' => "repeat title change ????"]);
                             break;
                         }
                     }
-                    break;
+
+
                 }
                 else {
                     http_response_code(400);
