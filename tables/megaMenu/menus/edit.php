@@ -14,15 +14,15 @@
                 if(isset($user->title) && strlen($user->title) > 0 ){
                   
                     if($user->title === $user->titleOld){
-                        $response =  operationsDatabase('asus', "UPDATE asus.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
+                        $response =  operationsDatabase('reactCombination', "UPDATE reactCombination.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
                         echo json_encode($response);
                         break;  
                     }
                     
                     else {
-                        $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->title]);
+                        $item =  readTable ('reactCombination', "SELECT * FROM reactCombination.menu WHERE title = ?", $single = true, $execute = [$user->title]);
                         if(!$item){
-                            $response =  operationsDatabase('asus', "UPDATE asus.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
+                            $response =  operationsDatabase('reactCombination', "UPDATE reactCombination.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
                             echo json_encode($response);
                             break;
                         }

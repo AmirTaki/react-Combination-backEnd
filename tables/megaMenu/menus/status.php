@@ -10,11 +10,11 @@ $method = $_SERVER['REQUEST_METHOD'];
         case "GET":
             $path = explode('/', $_SERVER['REQUEST_URI']);
             if(isset($path[7]) && is_numeric($path[7])){
-                $user = readTable ('asus', 'SELECT * FROM asus.menu WHERE id = ?', $single = true, $execute = [$path[7]]);
+                $user = readTable ('reactCombination', 'SELECT * FROM reactCombination.menu WHERE id = ?', $single = true, $execute = [$path[7]]);
 
                 if($user){
                     $status =  ($user->status == 10) ? 0 : 10;
-                    operationsDatabase("asus", "UPDATE asus.menu SET status = ? WHERE id = ? ", [$status, $path[7]]);
+                    operationsDatabase("reactCombination", "UPDATE reactCombination.menu SET status = ? WHERE id = ? ", [$status, $path[7]]);
                     break;
                 }
                 break;

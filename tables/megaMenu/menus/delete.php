@@ -11,10 +11,10 @@
             $path = explode("/", $_SERVER['REQUEST_URI']);
 
             if(isset($path[7]) && is_numeric($path[7])){
-                $read = readTable ('asus', "SELECT * FROM asus.menu WHERE id = ?", $single = true, $execute = [$path[7]]);
+                $read = readTable ('reactCombination', "SELECT * FROM reactCombination.menu WHERE id = ?", $single = true, $execute = [$path[7]]);
                 print_r($read);
                 if($read){
-                    $respose =  operationsDatabase('asus', "DELETE FROM asus.menu WHERE id = ?", $execute = [$path[7]]);
+                    $respose =  operationsDatabase('reactCombination', "DELETE FROM reactCombination.menu WHERE id = ?", $execute = [$path[7]]);
                    echo json_encode($respose);
                 }  
                 else {
