@@ -18,7 +18,7 @@
                     break;  
                 }
                 else {
-                    $users =  ReadTable('reactCombination', "SELECT * FROM users", $single = false, $execute = null);    
+                    $users =  readTable('reactCombination', "SELECT * FROM users", $single = false, $execute = null);    
                     echo json_encode($users);
                     break;
                 }
