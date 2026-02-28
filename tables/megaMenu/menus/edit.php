@@ -16,23 +16,22 @@
                     if($user->title === $user->titleOld){
                         $response =  operationsDatabase('asus', "UPDATE asus.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
                         echo json_encode($response);
-                        break;
-                      
+                        break;  
                     }
                     
-
                     else {
-                     $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->titleOld]);
-                  
-                        break;
-        
-                        if($item){
+                        $item =  readTable ('asus', "SELECT * FROM asus.menu WHERE title = ?", $single = true, $execute = [$user->title]);
+                        if(!$item){
+                            $response =  operationsDatabase('asus', "UPDATE asus.menu SET title = ?, updated_at = NOW() WHERE title = ?", $execute = [$user->title, $user->titleOld]);
+                            echo json_encode($response);
+                            break;
+                        }
+                        else {
                             http_response_code(409);
                             echo json_encode(['message' => "repeat title change ????"]);
                             break;
                         }
                     }
-
 
                 }
                 else {
