@@ -15,8 +15,25 @@
             ){
                 $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ?', true, [$user->title]);
                 if($checkTitle){
-                    print_r($user);
-                    break;
+
+                    if($user->title === $user->titleOld && $user->list === $user->listOld){
+                        $response =  operationsDatabase('reactCombination', "UPDATE reactCombination.menulist SET title = ?, list = ? ,updated_at = NOW() WHERE id = ?", $execute = [$user->title, $user->list, $user->id]);
+                        echo json_encode($response);
+                        break;
+                    }
+                    else {
+                        $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? and title = ?', true, [$user->list, $user->title]);
+                        if(!$checkList){
+                            $response =  operationsDatabase('reactCombination', "UPDATE reactCombination.menulist SET title = ?, list = ? ,updated_at = NOW() WHERE id = ?", $execute = [$user->title, $user->list, $user->id]);
+                            echo json_encode($response);
+                            break;
+                        }
+                        else {
+                            http_response_code(415);
+                            echo json_encode(["message" => "name list repeat ??? change name list !!!"]);
+                            exit();
+                        }
+                    }
                 }
                 else {
                     http_response_code(405); 
