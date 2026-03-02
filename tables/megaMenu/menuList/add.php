@@ -43,23 +43,3 @@
             }
     }
 ?>
-
-
-         <!-- $readAccount = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE title = ?', true, [$user->title]);
-                if($readAccount){
-                    $check = readTable('reactCombination', 'SELECT * FROM reactCombination.menulist WHERE list = ?', true , [$user->list]); 
-                    
-                    if(!$check){
-                        $response =  operationsDatabase("reactCombination", "INSERT INTO reactCombination.menulist SET title = ?, list = ?, created_at = NOW();", $execute = [$user->title, $user->list]);
-                        echo json_encode($response);
-                        break;
-                    }
-                    else {
-                        http_response_code(415); // email repeat
-                        echo json_encode(["message" => "name list repeat ??? change name list !!!"]);
-                        exit();
-                    }
-                }
-                else {
-               
-                } -->
