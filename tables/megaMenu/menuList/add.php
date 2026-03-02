@@ -17,12 +17,22 @@
             ){
                 $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ?', true, [$user->title]);
                 if($checkTitle){
-                    break;
+                    $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? and title = ?', true, [$user->list, $user->title]);
+                    if(!$checkList){
+                        $response =  operationsDatabase("reactCombination", "INSERT INTO reactCombination.menulist SET title = ?, list = ?, created_at = NOW();", $execute = [$user->title, $user->list]);
+                        echo json_encode($response);
+                        break;
+                    }
+                    else {
+                        http_response_code(415);
+                        echo json_encode(["message" => "name list repeat ??? change name list !!!"]);
+                        exit();
+                    }
                 }
                 else {
                     http_response_code(405); 
                     echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
-                    exit();
+                    exit(); 
                 }
             }
 
@@ -51,7 +61,5 @@
                     }
                 }
                 else {
-                    $response =  operationsDatabase("reactCombination", "INSERT INTO reactCombination.menulist SET title = ?, list = ?, created_at = NOW();", $execute = [$user->title, $user->list]);
-                    echo json_encode($response);
-                    break;
+               
                 } -->
