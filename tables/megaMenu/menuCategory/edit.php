@@ -25,8 +25,18 @@
                             break;
                         }   
                         else {
-                            print_r($user);
-                            break;
+                            $checkCategory = readTable("reactCombination", 'SELECT * FROM reactCombination.menucategory  WHERE list = ? and title = ? and category = ?', true, [$user->list, $user->title, $user->category]);
+                            
+                            if(!$checkCategory){
+                                $response = operationsDatabase("reactCombination", "UPDATE reactCombination.menucategory SET category = ?, title = ?, list = ?, sign = ?, updated_at = NOW() WHERE id = ?", $execute = [$user->category, $user->title, $user->list, $user->sign, $user->id]);
+                                echo json_encode($response);
+                                break;
+                            }
+                            else {
+                                http_response_code(415);
+                                echo json_encode(["message" => "name category repeat ??? change name category !!!"]);
+                                exit();
+                            }
                         } 
 
                     }

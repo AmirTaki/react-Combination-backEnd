@@ -25,7 +25,7 @@
 
                         $checkCategory = readTable("reactCombination", 'SELECT * FROM reactCombination.menucategory  WHERE list = ? and title = ? and category = ?', true, [$user->list, $user->title, $user->category]);
                         if(!$checkCategory){
-                            $response =  operationsDatabase("reactCombination", "INSERT INTO reactCombination.menucategory SET title = ?, list = ?, category = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->category]);
+                            $response =  operationsDatabase("reactCombination", "INSERT INTO reactCombination.menucategory SET title = ?, list = ?, category = ?,sign = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->category, $user->sign]);
                             echo json_encode($response);
                             break;
                         }
