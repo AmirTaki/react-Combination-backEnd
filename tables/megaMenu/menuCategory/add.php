@@ -23,8 +23,17 @@
                     $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
                     if($checkTitle){
 
-                        print_r($user);
-                        break;
+                        $checkCategory = readTable("reactCombination", 'SELECT * FROM reactCombination.menucategory  WHERE list = ? and title = ? and category = ?', true, [$user->list, $user->title, $user->category]);
+                        if(!$checkCategory){
+                            print_r($user);
+                            break;
+                        }
+                        else {
+                            http_response_code(415);
+                            echo json_encode(["message" => "name category repeat ??? change name category !!!"]);
+                            exit();
+                        }    
+                    
                     }
                     else {
                         http_response_code(405); 
