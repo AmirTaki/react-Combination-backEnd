@@ -1,7 +1,4 @@
-<?php
-
-
-?><?php 
+<?php 
    require_once "../../../functions/pdo_connection.php";
     require_once "../../../functions/configEdit.php";
     require_once "../../../functions/check_session.php";
