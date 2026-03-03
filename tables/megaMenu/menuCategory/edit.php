@@ -51,9 +51,6 @@
                     echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
                     exit();  
                 }
-
-                print_r('ok');
-                break;
             }
             else {
                 http_response_code(400);
