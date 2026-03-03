@@ -14,6 +14,26 @@
                 isset($user->list) && strlen($user->list) > 0 and
                 isset($user->title) && strlen($user->title) > 0
             ){
+                $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? ', true, [$user->list]);
+                if($checkList){
+
+                    $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
+                    if($checkTitle){
+                        print_r($user);
+                        break;
+                    }
+                    else {
+                        http_response_code(405); 
+                        echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                        exit();  
+                    }
+                }
+                else {
+                    http_response_code(405); 
+                    echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                    exit();  
+                }
+
                 print_r('ok');
                 break;
             }
