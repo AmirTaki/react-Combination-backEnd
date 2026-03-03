@@ -19,8 +19,16 @@
 
                     $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
                     if($checkTitle){
-                        print_r($user);
-                        break;
+                        if($user->title === $user-> titleOld && $user->list === $user->listOld && $user->category === $user->categoryOld){
+                            $response = operationsDatabase("reactCombination", "UPDATE reactCombination.menucategory SET category = ?, title = ?, list = ?, sign = ?, updated_at = NOW() WHERE id = ?", $execute = [$user->category, $user->title, $user->list, $user->sign, $user->id]);
+                            echo json_encode($response);
+                            break;
+                        }   
+                        else {
+                            print_r($user);
+                            break;
+                        } 
+
                     }
                     else {
                         http_response_code(405); 
