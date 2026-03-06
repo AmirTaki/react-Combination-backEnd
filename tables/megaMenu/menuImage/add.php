@@ -29,15 +29,16 @@
                         // check security image:
                         $base64Data = $user->image;
                         $checkImage = checkFileImage($base64Data);
-                        if($checkImage){
-                            
+                    
+                        if($checkImage == true){
+                           
                             // upload image
-                            $path = uploadImage($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\");
-
+                            $path = uploadImage($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\");;
                             
-                            break;
-
-                        
+                            // save to database
+                            $response = operationsDatabase("reactCombination", "INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->body, $path]);
+                            echo json_encode($response);
+                            break;                        
                         }
                         else {
                             http_response_code(405); 
