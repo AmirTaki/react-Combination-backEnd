@@ -98,27 +98,27 @@ function checkFileImage ($base64Data) {
         return false;
     }
 
-    $allowedExt   = ['jpg','jpeg','png','gif','bmp'];
-    $allowedMime  = ['image/jpeg','image/png','image/gif','image/bmp'];
+    // $allowedExt   = ['jpg','jpeg','png','gif','bmp'];
+    // $allowedMime  = ['image/jpeg','image/png','image/gif','image/bmp'];
 
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime  = finfo_buffer($finfo, $imageData);
-    finfo_close($finfo);
+    // $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    // $mime  = finfo_buffer($finfo, $imageData);
+    // finfo_close($finfo);
     
-    $ext = array_search($mime, [
-        'jpg'  => 'image/jpeg',
-        'jpeg' => 'image/jpeg',
-        'png'  => 'image/png',
-        'gif'  => 'image/gif',
-        'bmp'  => 'image/bmp',
-        ]);
+    // $ext = array_search($mime, [
+    //     'jpg'  => 'image/jpeg',
+    //     'jpeg' => 'image/jpeg',
+    //     'png'  => 'image/png',
+    //     'gif'  => 'image/gif',
+    //     'bmp'  => 'image/bmp',
+    //     ]);
         
-    if ($ext === false) {
-        return false;
-    }
-    if (!in_array(strtolower($ext), $allowedExt)) {
-        return false;    
-    }
+    // if ($ext === false) {
+    //     return false;
+    // }
+    // if (!in_array(strtolower($ext), $allowedExt)) {
+    //     return false;    
+    // }
     return true;
 }
 
@@ -131,7 +131,7 @@ function uploadImage ($base64Data, $path) {
     $filename = date("Y_m_d_H_i_s"). '.' . 'avif';
     // $basePath = dirname(dirname(__DIR__));
     // $uploadDir = $basePath . $path;
-    
+
     $uploadDir = ".\\uploadImage\\";
 
 
