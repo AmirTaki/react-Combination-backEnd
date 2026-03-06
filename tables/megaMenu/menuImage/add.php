@@ -18,13 +18,46 @@
                 isset($user->body) && $user->body !== "" and 
                 isset($user->image) && $user->image !== "" 
             ){
-                $img =  $user->check;
+                // check list in menuList
+                $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? ', true, [$user->list]);
+                if($checkList){
 
-                $data = explode(',', $img);
+                    // check title in menu
+                    $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
+                    if($checkTitle){
 
-                $imgData = base64_decode($data[1]);
-                print_r($imgData);
-                break;
+                        // check security image:
+                        $base64Data = $user->image;
+                        $checkImage = checkFileImage($base64Data);
+                        if($checkImage){
+                            
+                            // upload image
+                            $path = uploadImage($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\");
+
+                            
+                            break;
+
+                        
+                        }
+                        else {
+                            http_response_code(405); 
+                            echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                            exit();  
+                        }
+
+                    }
+                    else {
+                        http_response_code(405); 
+                        echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                        exit(); 
+                    }
+                }
+                else {
+                    http_response_code(405); 
+                    echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                    exit(); 
+                }
+
             }
             else {
                 http_response_code(422); 

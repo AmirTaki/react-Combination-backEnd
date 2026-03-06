@@ -104,14 +104,15 @@ function checkFileImage ($base64Data) {
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
     $mime  = finfo_buffer($finfo, $imageData);
     finfo_close($finfo);
+    
     $ext = array_search($mime, [
         'jpg'  => 'image/jpeg',
         'jpeg' => 'image/jpeg',
         'png'  => 'image/png',
         'gif'  => 'image/gif',
         'bmp'  => 'image/bmp',
-    ]);
-
+        ]);
+        
     if ($ext === false) {
         return false;
     }
@@ -122,9 +123,9 @@ function checkFileImage ($base64Data) {
 }
 
 // saveImagefiles
-function saveImages ($base64Data, $path) {
-   
-$data = explode (',', $base64Data);
+function uploadImage ($base64Data, $path) {
+    
+    $data = explode (',', $base64Data);
     $imageData = base64_decode($data[1]);
 
     $filename = date("Y_m_d_H_i_s"). '.' . 'avif'; 

@@ -15,7 +15,7 @@
 
             $base64Data =  $user->image;
             if(checkFileImage($base64Data)){
-                print_r(saveImages($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\"));
+                // print_r(uploadImage($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\"));
             }
      
         }
