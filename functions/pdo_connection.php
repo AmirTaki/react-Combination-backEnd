@@ -83,11 +83,50 @@ function operationsDatabase($dbName, $query, $execute = null){
 }
 
 // check ImageFile 
+function checkFileImage ($base64Data) {
+    if(!is_string($base64Data)){
+        return false;
+    }
 
+    $data = explode (',', $base64Data);
+    if(count($data) < 2){
+        return false;
+    }
+
+    $imageData = base64_decode($data[1]);
+    if($imageData === false){
+        return false;
+    }
+
+    $allowedExt   = ['jpg','jpeg','png','gif','bmp'];
+    $allowedMime  = ['image/jpeg','image/png','image/gif','image/bmp'];
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime  = finfo_buffer($finfo, $imageData);
+    finfo_close($finfo);
+    $ext = array_search($mime, [
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png'  => 'image/png',
+        'gif'  => 'image/gif',
+        'bmp'  => 'image/bmp',
+    ]);
+
+    if ($ext === false) {
+        return false;
+    }
+    if (!in_array(strtolower($ext), $allowedExt)) {
+        return false;    
+    }
+    return true;
+}
 
 // saveImagefiles
-function saveImages ($imageData, $path) {
+function saveImages ($base64Data, $path) {
    
+$data = explode (',', $base64Data);
+    $imageData = base64_decode($data[1]);
+
     $filename = date("Y_m_d_H_i_s"). '.' . 'avif'; 
     $basePath = dirname(dirname(__DIR__));    
     $uploadDir = $basePath . $path;
@@ -97,5 +136,52 @@ function saveImages ($imageData, $path) {
     $save = file_put_contents($uploadDir . $filename, $imageData);
     return  $save ?  $uploadDir . $filename : "warning";
 }
+
+
+
+
+// check image 
+
+//  $allowedExt   = ['jpg','jpeg','png','gif','bmp'];
+//         $allowedMime  = ['image/jpeg','image/png','image/gif','image/bmp'];
+
+        // روش 1: GD (اگر فعال باشد)
+        // if (function_exists('imagecreatefromstring')) {
+        //     $im = @imagecreatefromstring($imageData);
+        //     if ($im === false) {
+        //         echo 'خطا: فایل تصویر معتبر نیست';
+        //         exit;
+        //     }
+        //     // دریافت پسوند از نوع تصویر GD
+        //     $type = exif_imagetypeFromString($imageData); // توابع سفارشی زیر
+        //     $ext  = image_type_to_extension($type, false);
+        //     imagedestroy($im);
+        // } else {
+  
+            // روش 2: FileInfo (بدون GD)
+
+        //     $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        //     $mime  = finfo_buffer($finfo, $imageData);
+        //     finfo_close($finfo);
+        //     $ext = array_search($mime, [
+        //         'jpg'  => 'image/jpeg',
+        //         'jpeg' => 'image/jpeg',
+        //         'png'  => 'image/png',
+        //         'gif'  => 'image/gif',
+        //         'bmp'  => 'image/bmp',
+        //     ]);
+       
+
+        //     if ($ext === false) {
+        //         echo 'خطا: نوع MIME مجاز نیست';
+        //         exit;
+        //     }
+        // // }
+
+        // // ---------- بررسی پسوند ----------
+        // if (!in_array(strtolower($ext), $allowedExt)) {
+        //     echo 'خطا: پسوند فایل مجاز نیست';
+        //     exit;
+        // }
 
 ?>
