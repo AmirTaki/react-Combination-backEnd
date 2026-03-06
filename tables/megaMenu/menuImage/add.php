@@ -6,6 +6,7 @@
     require_once "../../../functions/middleware.php";
     checkAuthentication();
 
+
     $method = $_SERVER['REQUEST_METHOD'];
 
     switch($method){
@@ -26,27 +27,48 @@
                     $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
                     if($checkTitle){
 
-                        // check security image:
                         $base64Data = $user->image;
+                     
+                        // check security image
                         $checkImage = checkFileImage($base64Data);
-                    
-                        if($checkImage == true){
-                           
-                            // upload image
-                            $path = uploadImage($base64Data, "\back-end\\tables\megaMenu\menuImage\uploadImage\\");;
-                            
+                        if($checkImage){
+                          
+                            // upload image 
+                            $path = uploadImage($base64Data, "");
+                          
                             // save to database
                             $response = operationsDatabase("reactCombination", "INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->body, $path]);
                             echo json_encode($response);
-                            break;                        
+
+                            // createToDataBase
+                            break;    
                         }
                         else {
-                            http_response_code(405); 
-                            echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
-                            exit();  
+                            // http_response_code(405); 
+                            // echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                            // exit(); 
+                        }
+                        
+                      
+                        // print_r($checkImage);
+                        // check security image:
+                       
+                     
+                            // upload image   
+                            // $path = uploadImage($base64Data, "");
+                            // print_r($path);
+                            // save to database
+                            // $response = operationsDatabase("reactCombination", "INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->body, $path]);
+                            // echo json_encode($response);
+                                       
+                            
+                        
+                            
+                
+                            
                         }
 
-                    }
+                    
                     else {
                         http_response_code(405); 
                         echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);

@@ -128,10 +128,14 @@ function uploadImage ($base64Data, $path) {
     $data = explode (',', $base64Data);
     $imageData = base64_decode($data[1]);
 
-    $filename = date("Y_m_d_H_i_s"). '.' . 'avif'; 
-    $basePath = dirname(dirname(__DIR__));    
-    $uploadDir = $basePath . $path;
-    if (!is_dir($uploadDir)) {
+    $filename = date("Y_m_d_H_i_s"). '.' . 'avif';
+    // $basePath = dirname(dirname(__DIR__));
+    // $uploadDir = $basePath . $path;
+    
+    $uploadDir = ".\\uploadImage\\";
+
+
+   if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
     $save = file_put_contents($uploadDir . $filename, $imageData);
