@@ -81,4 +81,21 @@ function operationsDatabase($dbName, $query, $execute = null){
     $statment = $execute == null ? $statment->execute() : $statment->execute($execute);
     return $statment;
 }
+
+// check ImageFile 
+
+
+// saveImagefiles
+function saveImages ($imageData, $path) {
+   
+    $filename = date("Y_m_d_H_i_s"). '.' . 'avif'; 
+    $basePath = dirname(dirname(__DIR__));    
+    $uploadDir = $basePath . $path;
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+    $save = file_put_contents($uploadDir . $filename, $imageData);
+    return  $save ?  $uploadDir . $filename : "warning";
+}
+
 ?>

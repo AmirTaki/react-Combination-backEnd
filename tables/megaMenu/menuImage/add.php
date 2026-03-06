@@ -10,6 +10,7 @@
 
     switch($method){
         case "POST":
+    
             $user = json_decode(file_get_contents("php://input"));
             if(
                 isset($user->title) && $user->title !== "" and
@@ -17,7 +18,12 @@
                 isset($user->body) && $user->body !== "" and 
                 isset($user->image) && $user->image !== "" 
             ){
-                print_r($user);
+                $img =  $user->check;
+
+                $data = explode(',', $img);
+
+                $imgData = base64_decode($data[1]);
+                print_r($imgData);
                 break;
             }
             else {
