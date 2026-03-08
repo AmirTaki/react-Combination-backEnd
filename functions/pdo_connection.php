@@ -102,7 +102,8 @@ function uploadImageMultipart ($image, $path){
     }
     $location = $basePath . $path . $filename;
     $image_upload  = move_uploaded_file($_FILES[$image]['tmp_name'], $location);
-    return $image_upload ? $location : false;
+    
+    return $image_upload ? $path . $filename : false;
 }
 
 

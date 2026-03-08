@@ -32,6 +32,8 @@
                             // upload image
                             $path = uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
                             if($path){
+                                // $basePath = 'http://localhost/project-react-Combination';
+                                // $path = $basePath . $path;
                                 
                                 // add to database
                                 $response = operationsDatabase('reactCombination', "  INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$_POST['title'], $_POST['list'], $_POST['body'], $path]);
