@@ -28,10 +28,11 @@
                         // check security image
                         $checkImg = checkImageMultipart('image');
                         if($checkImg){
-                            print_r($_FILES['image']);
-                            print_r($_POST['title']);
-                            print_r($_POST['body']);
-                            print_r($_POST['list']);
+                            uploadImageMultipart();
+                            // print_r($_FILES['image']);
+                            // print_r($_POST['title']);
+                            // print_r($_POST['body']);
+                            // print_r($_POST['list']);
                             break;
                         }
                         else {
