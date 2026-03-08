@@ -88,7 +88,6 @@ function checkImageMultipart ($image) {
     $file_name = basename($_FILES[$image]['name']);
     $file_tmp = $_FILES[$image]['tmp_name'];
     $file_type = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
-
     return in_array($file_type, $allowed_file_types);
 }
 
