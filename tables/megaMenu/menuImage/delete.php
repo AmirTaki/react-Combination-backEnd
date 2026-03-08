@@ -13,8 +13,10 @@
             if(isset($path[7]) && is_numeric($path[7])){
                 $read = readTable ('reactCombination', "SELECT * FROM reactCombination.menuimage WHERE id = ?", $single = true, $execute = [$path[7]]);
                 if($read){
+
+                    deleteFiles($read->image);
                     $respose =  operationsDatabase('reactCombination', "DELETE FROM reactCombination.menuimage WHERE id = ?", $execute = [$path[7]]);
-                   echo json_encode($respose);
+                    echo json_encode($respose);
                 }  
                 else {
                     http_response_code(404);
