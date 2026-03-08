@@ -11,68 +11,19 @@
 
     switch($method){
         case "POST":
-    
-            $user = json_decode(file_get_contents("php://input"));
             if(
-                isset($user->title) && $user->title !== "" and
-                isset($user->list)  && $user->list !== "" and
-                isset($user->body) && $user->body !== "" and 
-                isset($user->image) && $user->image !== "" 
+                isset($_FILES['image']) and $_FILES['image']['name'] !== "" and $_FILES['image']['error'] == 0 &&
+                isset($_POST['title']) and $_POST['title'] !== "" && 
+                isset($_POST['body']) and $_POST['body'] !== "" && 
+                isset($_POST['list']) and $_POST['list'] !== "" 
             ){
-                // check list in menuList
-                $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? ', true, [$user->list]);
+                $checkList = readTable("reactCombination", 'SELECT * FROM reactCombination.menulist  WHERE list = ? ', true, [$_POST['list']]);
                 if($checkList){
-
-                    // check title in menu
-                    $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$user->title]);
-                    if($checkTitle){
-
-                        $base64Data = $user->image;
-                        // upload image 
-                        $path = uploadImage($base64Data, "");
-                        
-                        // save to database
-                        $response = operationsDatabase("reactCombination", "INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->body, $path]);
-                        echo json_encode($response);
-                        break;    
-
-                        // check security image
-                        // $checkImage = checkFileImage($base64Data);
-                        // if($checkImage){
-                          
-
-                        // }
-                        // else {
-                        //     // http_response_code(405); 
-                        //     // echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
-                        //     // exit(); 
-                        // }
-                        
-                      
-                        // print_r($checkImage);
-                        // check security image:
-                       
-                     
-                            // upload image   
-                            // $path = uploadImage($base64Data, "");
-                            // print_r($path);
-                            // save to database
-                            // $response = operationsDatabase("reactCombination", "INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$user->title, $user->list, $user->body, $path]);
-                            // echo json_encode($response);
-                                       
-                            
-                        
-                            
-                
-                            
-                        }
-
-                    
-                    else {
-                        http_response_code(405); 
-                        echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
-                        exit(); 
-                    }
+                    print_r($_FILES['image']);
+                    print_r($_POST['title']);
+                    print_r($_POST['body']);
+                    print_r($_POST['list']);
+                    break;
                 }
                 else {
                     http_response_code(405); 
@@ -86,6 +37,7 @@
                 echo json_encode(["message" => "title & list & body & image  is requierd !!"]);
                 exit();
             }
+           
 
     }
 
