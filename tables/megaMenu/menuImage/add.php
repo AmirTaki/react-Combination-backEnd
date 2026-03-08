@@ -28,7 +28,9 @@
                         // check security image
                         $checkImg = checkImageMultipart('image');
                         if($checkImg){
-                            uploadImageMultipart();
+                            // :\xampp\htdocs\project-react-Combination
+                            // /back-end/tables/megaMenu/menuImage/uploadImage/
+                            uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
                             // print_r($_FILES['image']);
                             // print_r($_POST['title']);
                             // print_r($_POST['body']);

@@ -92,21 +92,20 @@ function checkImageMultipart ($image) {
 }
 
 // upload image ->  'Content-Type': 'multipart/form-data'
-function uploadImageMultipart (){
+function uploadImageMultipart ($image, $path){
     
     $basePath = dirname(dirname(__DIR__)); 
     $filename = date("Y_m_d_H_i_s"). '.' . 'avif';
 
     $uploadDir = ".\\uploadImage\\";
-
-
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
+    $location = $basePath . $path . $filename;
+    
+    $image_upload  = move_uploaded_file($_FILES[$image]['tmp_name'], $location);
 
-    print_r($basePath);
-    print_r($filename);
-
+    return $image_upload ? $location : false;
 }
 
 
