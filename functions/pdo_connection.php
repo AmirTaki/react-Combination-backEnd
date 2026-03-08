@@ -93,7 +93,6 @@ function checkImageMultipart ($image) {
 
 // upload image ->  'Content-Type': 'multipart/form-data'
 function uploadImageMultipart ($image, $path){
-    
     $basePath = dirname(dirname(__DIR__)); 
     $filename = date("Y_m_d_H_i_s"). '.' . 'avif';
     $uploadDir = ".\\uploadImage\\";
@@ -114,6 +113,8 @@ function deleteFiles ($path){
     }
 }   
 
+
+// binary image check & upload
 
 // check ImageFile 
 function checkFileImage ($base64Data) {
