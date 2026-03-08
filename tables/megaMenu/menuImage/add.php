@@ -28,14 +28,21 @@
                         // check security image
                         $checkImg = checkImageMultipart('image');
                         if($checkImg){
-                            // :\xampp\htdocs\project-react-Combination
-                            // /back-end/tables/megaMenu/menuImage/uploadImage/
-                            uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
-                            // print_r($_FILES['image']);
-                            // print_r($_POST['title']);
-                            // print_r($_POST['body']);
-                            // print_r($_POST['list']);
-                            break;
+
+                            // upload image
+                            $path = uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
+                            if($path){
+                                
+                                // add to database
+                                $response = operationsDatabase('reactCombination', "  INSERT INTO reactCombination.menuimage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$_POST['title'], $_POST['list'], $_POST['body'], $path]);
+                                echo json_encode($response);
+                                break;
+                            }
+                            else {
+                                http_response_code(404); 
+                                echo json_encode(["message" => "warning ??? not upload image"]);
+                                exit();    
+                            }
                         }
                         else {
                             http_response_code(405); 
