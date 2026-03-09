@@ -21,7 +21,15 @@
                     $checkTitle = readTable("reactCombination", 'SELECT * FROM reactCombination.menu  WHERE title = ? ', true, [$_POST['title']]);
                     if($checkTitle){  
 
-                        print_r('ok');
+                        // isset image 
+                        if(isset($_FILES['image']) and $_FILES['image']['name'] !== "" and $_FILES['image']['error'] == 0 ){
+                            print_r('ok image');
+                        }
+                        else {
+                            $response = operationsDatabase("reactCombination", "UPDATE reactCombination.menuimage SET body = ?, title = ?, list = ?, updated_at = NOW() WHERE id = ?", $execute = [$_POST['body'], $_POST['title'], $_POST['list'], $_POST['id']]);
+                            echo json_encode($response);
+                            break;
+                        }
                     }       
                     else {
                         http_response_code(405); 
