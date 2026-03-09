@@ -23,8 +23,10 @@
                     // upload image
                     $path = uploadImageMultipart('image',"/back-end/tables/session/backGroundSlider/uploadImage/");
                     if($path){
-                        print_r($_FILES['image']);
-                        print_r($_POST['title']);
+
+                        // add to database
+                        $response = operationsDatabase('reactCombination', "  INSERT INTO reactCombination.backgroundslider SET title = ?,  image = ?, created_at = NOW();", $execute = [$_POST['title'], $path]);
+                        echo json_encode($response);
                         break;
                     }
                     else {
