@@ -18,9 +18,20 @@
                 // check security image
                 $checkImg = checkImageMultipart('image');
                 if($checkImg){
-                    print_r($_FILES['image']);
-                    print_r($_POST['title']);
-                    break;
+
+
+                    // upload image
+                    $path = uploadImageMultipart('image',"/back-end/tables/session/backGroundSlider/uploadImage/");
+                    if($path){
+                        print_r($_FILES['image']);
+                        print_r($_POST['title']);
+                        break;
+                    }
+                    else {
+                        http_response_code(404); 
+                        echo json_encode(["message" => "warning ??? not upload image"]);
+                        exit();    
+                    }
                 }
                 else {
                     http_response_code(405); 
