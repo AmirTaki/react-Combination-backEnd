@@ -31,9 +31,9 @@
                                 // upload image
                                 $path = uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
                                 if($path){
-
-                                    
-                                    print_r($path);
+                                    print_r($_POST['backImage']);
+                                    deleteFiles($_POST['backImage']);
+                                    // print_r($path);
                                     break;
                                 }
                                 else {
