@@ -23,9 +23,36 @@
 
                         // isset image 
                         if(isset($_FILES['image']) and $_FILES['image']['name'] !== "" and $_FILES['image']['error'] == 0 ){
-                            print_r('ok image');
+                            
+                            // check security image
+                            $checkImg = checkImageMultipart('image');
+                            if($checkImg){
+
+                                // upload image
+                                $path = uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
+                                if($path){
+
+                                    
+                                    print_r($path);
+                                    break;
+                                }
+                                else {
+                                    http_response_code(404); 
+                                    echo json_encode(["message" => "warning ??? not upload image"]);
+                                    exit();  
+                                }
+
+
+                            }
+                            else {
+                                http_response_code(405); 
+                                echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                                exit();  
+                            }
+
                         }
                         else {
+                            // update database not image
                             $response = operationsDatabase("reactCombination", "UPDATE reactCombination.menuimage SET body = ?, title = ?, list = ?, updated_at = NOW() WHERE id = ?", $execute = [$_POST['body'], $_POST['title'], $_POST['list'], $_POST['id']]);
                             echo json_encode($response);
                             break;
