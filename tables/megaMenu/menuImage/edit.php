@@ -31,9 +31,13 @@
                                 // upload image
                                 $path = uploadImageMultipart('image',"/back-end/tables/megaMenu/menuImage/uploadImage/");
                                 if($path){
-                                    print_r($_POST['backImage']);
+
+                                    // delete image back 
                                     deleteFiles($_POST['backImage']);
-                                    // print_r($path);
+
+                                    // update database not image
+                                    $response = operationsDatabase("reactCombination", "UPDATE reactCombination.menuimage SET body = ?, title = ?, list = ?,  image = ?, updated_at = NOW() WHERE id = ?", $execute = [$_POST['body'], $_POST['title'], $_POST['list'], $path, $_POST['id']]);
+                                    echo json_encode($response);
                                     break;
                                 }
                                 else {
