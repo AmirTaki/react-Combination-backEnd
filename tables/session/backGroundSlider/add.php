@@ -14,9 +14,19 @@
                 isset($_FILES['image']) and $_FILES['image']['name'] !== "" and $_FILES['image']['error'] == 0 &&
                 isset($_POST['title']) and $_POST['title'] !== ""
             ){
-                print_r($_FILES['image']);
-                print_r($_POST['title']);
-                break;
+
+                // check security image
+                $checkImg = checkImageMultipart('image');
+                if($checkImg){
+                    print_r($_FILES['image']);
+                    print_r($_POST['title']);
+                    break;
+                }
+                else {
+                    http_response_code(405); 
+                    echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                    exit();    
+                }
             }
             else {
                 http_response_code(422); 
