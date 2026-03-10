@@ -12,8 +12,26 @@
                 
                 // isset image 
                 if(isset($_FILES['image']) and $_FILES['image']['name'] !== "" and $_FILES['image']['error'] == 0 ){
-                    print_r($_FILES['image']);
-                    break;
+                    // check security image
+                    $checkImg = checkImageMultipart('image');
+                    if($checkImg){
+
+                      // upload image
+                        $path = uploadImageMultipart('image',"/back-end/tables/session/backGroundSlider/uploadImage/");
+                        if($path){
+
+                        }
+                        else {
+                            http_response_code(404); 
+                            echo json_encode(["message" => "warning ??? not upload image"]);
+                            exit();
+                        }
+                    }
+                    else {
+                        http_response_code(405); 
+                        echo json_encode(["message" => "warning ??? call back project to panelAdmin login to projects !!"]);
+                        exit();  
+                    }
                 }
                 else {
                     // update database not image
