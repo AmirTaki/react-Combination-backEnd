@@ -11,12 +11,12 @@
             case "GET":
                 $path = explode('/', $_SERVER['REQUEST_URI']);
                 if(isset($path[7])  && is_numeric($path[7])){ 
-                    $user =  readTable ("reactCombination", 'SELECT * FROM reactCombination.backgroundslider WHERE id = ? ', $single = true, $execute = [$path[7]]);
+                    $user =  readTable ("reactCombination", 'SELECT * FROM reactCombination.scrollslider WHERE id = ? ', $single = true, $execute = [$path[7]]);
                     echo json_encode($user);                
                     break;  
                 }
                 else {
-                    $users =  readTable('reactCombination', "SELECT * FROM reactCombination.backgroundslider ", $single = false, $execute = null);    
+                    $users =  readTable('reactCombination', "SELECT * FROM reactCombination.scrollslider ", $single = false, $execute = null);    
                     echo json_encode($users);
                     break;
                 }
