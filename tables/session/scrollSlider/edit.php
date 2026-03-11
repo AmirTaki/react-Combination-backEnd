@@ -26,6 +26,10 @@
 
                             // delete image back 
                             deleteFiles($_POST['backImg']);
+                            
+                            // update database with image
+                            $response = operationsDatabase("reactCombination", "UPDATE reactCombination.scrollslider SET title = ?, body =?, price = ?, image = ?, updated_at = NOW() WHERE id = ?", $execute = [$_POST['title'], $_POST['body'], $_POST['price'], $path, $_POST['id']]);
+                            echo json_encode($response);
                             break;
                         }
                         else{
