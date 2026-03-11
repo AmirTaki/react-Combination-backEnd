@@ -22,7 +22,7 @@
                             // delete image back 
                             deleteFiles($_POST['backImg']);
 
-                            // update database not image
+                            // update database with image
                             $response = operationsDatabase("reactCombination", "UPDATE reactCombination.backgroundslider SET title = ?, image = ?, updated_at = NOW() WHERE id = ?", $execute = [$_POST['title'], $path, $_POST['id']]);
                             echo json_encode($response);
                             break;
