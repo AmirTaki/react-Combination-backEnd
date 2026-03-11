@@ -84,7 +84,7 @@ function operationsDatabase($dbName, $query, $execute = null){
 
 //  check image ->  'Content-Type': 'multipart/form-data'
 function checkImageMultipart ($image) {
-    $allowed_file_types = array('jpg', 'jpeg', 'png', 'gif', 'bmp', 'avf', 'webp');
+    $allowed_file_types = array('jpg', 'jpeg', 'png', 'gif', 'bmp', 'avf', 'webp', 'avif');
     $file_name = basename($_FILES[$image]['name']);
     $file_tmp = $_FILES[$image]['tmp_name'];
     $file_type = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
