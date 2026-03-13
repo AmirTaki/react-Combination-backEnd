@@ -1,0 +1,16 @@
+<?php
+
+    require_once "../../../functions/pdo_connection.php"; 
+    require_once "../../../functions/config.php"; 
+    
+    $method = $_SERVER['REQUEST_METHOD'];
+        switch($method){
+            case "GET":
+                $users =  readTable('reactCombination', "SELECT * FROM reactCombination.sliderpage WHERE status = 10", $single = false, $execute = null);    
+                echo json_encode($users);
+                break;
+        }    
+
+
+?>
+
